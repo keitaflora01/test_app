@@ -1,0 +1,66 @@
+:root { --green:#168052; --dark:#123C32; --bg:#F3F6F4; --text:#263445; }
+
+.block-container { padding-top: 2.2rem; max-width: 1320px; }
+h1, h2, h3 { color: var(--dark); letter-spacing: -0.015em; }
+
+/* Barre latérale */
+[data-testid="stSidebar"] { background: var(--dark); }
+[data-testid="stSidebar"] * { color: #E8F1ED; }
+[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] { border-radius:9px; padding:8px 11px; }
+[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"]:hover { background:rgba(255,255,255,.09); }
+[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"][aria-current="page"] { background:var(--green); }
+.brand { display:flex; gap:11px; align-items:center; padding:2px 0 14px; }
+.brand img { width:46px; background:#fff; border-radius:11px; padding:6px; }
+.brand b { display:block; font-size:1.05rem; color:#fff; }
+.brand span { font-size:.78rem; color:#A9C5BA; }
+.side-state { background:rgba(255,255,255,.07); border-radius:10px; padding:10px 12px; font-size:.82rem; line-height:1.7; }
+
+/* En-tête de page */
+.page-head { margin-bottom: 1.1rem; }
+.page-head h1 { font-size:1.75rem; margin:0; padding:0; }
+.page-head p { margin:.2rem 0 0; color:#617182; }
+
+/* Cartes statistiques */
+.cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:14px; }
+.card { background:#fff; border:1px solid #E2E9E5; border-radius:14px; padding:16px 18px;
+  box-shadow:0 2px 10px rgba(18,60,50,.05); animation:rise .45s ease both; transition:transform .18s, box-shadow .18s; }
+.card:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(18,60,50,.10); }
+.card .top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+.card .label { font-size:.82rem; color:#617182; }
+.card .icon { width:34px; height:34px; border-radius:10px; background:#E6F2EC; color:var(--green);
+  display:flex; align-items:center; justify-content:center; flex:none; }
+.card .icon svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.card .value { font-size:1.9rem; font-weight:700; color:var(--dark); line-height:1.2; }
+.card.warn .icon { background:#FDEDEA; color:#B4432F; }
+
+.progress-panel { background:var(--dark); color:#fff; border-radius:14px; padding:18px 22px; margin-bottom:18px; }
+.progress-panel .row { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.bar { height:10px; background:rgba(255,255,255,.18); border-radius:8px; margin-top:12px; overflow:hidden; }
+.bar i { display:block; height:100%; background:#4CC38A; border-radius:8px; animation:grow .8s ease both; }
+
+/* Activités récentes */
+.activity { background:#fff; border:1px solid #E2E9E5; border-radius:14px; padding:6px 18px; }
+.activity div { display:flex; gap:14px; padding:10px 0; border-bottom:1px solid #EEF2F0; font-size:.9rem; }
+.activity div:last-child { border-bottom:0; }
+.activity time { color:#7A8896; width:105px; flex:none; }
+.activity b { color:var(--dark); width:170px; flex:none; }
+.activity span { overflow-wrap:anywhere; }
+
+/* Calendrier */
+.calendar { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:12px; }
+.day { background:#fff; border:1px solid #E2E9E5; border-radius:12px; padding:10px 12px; min-height:88px; }
+.day small { color:#7A8896; display:block; }
+.day strong { color:var(--dark); }
+.day em { display:inline-block; margin-top:6px; font-style:normal; font-size:.76rem; background:#E6F2EC; color:#0F5C3B; border-radius:6px; padding:2px 7px; }
+.day.past { background:#E9EFEC; }
+.day.today { border:2px solid var(--green); box-shadow:0 4px 14px rgba(22,128,82,.18); }
+
+[data-testid="stVerticalBlockBorderWrapper"] { border-radius:14px; }
+.stButton button, .stDownloadButton button, .stFormSubmitButton button { border-radius:9px; font-weight:600; }
+[data-testid="stForm"] { background:#fff; border-radius:14px; }
+
+@keyframes rise { from { opacity:0; transform:translateY(8px);} to { opacity:1; transform:none; } }
+@keyframes grow { from { width:0; } }
+@media (max-width: 1000px) { .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } .calendar { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width: 560px) { .cards, .calendar { grid-template-columns:1fr; } .activity div { flex-wrap:wrap; } }
+@media (prefers-reduced-motion: reduce) { .card, .bar i { animation:none; transition:none; } }

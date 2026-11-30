@@ -1,0 +1,19 @@
+<tr><td class="pad" style="padding:0 40px 24px;">
+  <p style="margin:0 0 10px;font-size:13px;font-weight:700;color:#168052;">À explorer dans l'application</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  {% for icon, title, text in [
+    ("&#128200;", "Revenus et dépenses", "Suis ce qui entre et ce qui sort."),
+    ("&#127968;", "Pro et famille séparés", "L'activité d'un côté, la maison de l'autre."),
+    ("&#128202;", "Rapports financiers", "Fais le point sur tes chiffres."),
+    ("&#127919;", "Objectifs et épargne", "Fixe un cap et planifie ton épargne.")] %}
+    <tr>
+      <td width="48" valign="top" style="padding:6px 0;">
+        <div style="width:38px;height:38px;line-height:38px;text-align:center;background:#E6F2EC;border-radius:10px;font-size:19px;">{{ icon|safe }}</div>
+      </td>
+      <td valign="top" style="padding:6px 0 6px 8px;font-size:14px;line-height:20px;">
+        <strong style="color:#123C32;">{{ title }}</strong><br><span style="color:#5C6B79;">{{ text }}</span>
+      </td>
+    </tr>
+  {% endfor %}
+  </table>
+</td></tr>

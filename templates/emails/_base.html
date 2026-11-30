@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ subject }}</title>
+<style>
+  @media only screen and (max-width: 620px) {
+    .container { width: 100% !important; }
+    .pad { padding-left: 22px !important; padding-right: 22px !important; }
+    .headline { font-size: 25px !important; line-height: 32px !important; }
+    .btn a { display: block !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#F3F6F4;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{ headline }}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F6F4;">
+<tr><td align="center" style="padding:28px 12px;">
+<table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#FFFFFF;border-radius:14px;overflow:hidden;font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:#263445;">
+
+  <tr><td class="pad" style="background:#123C32;padding:22px 40px;">
+    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+      <td style="background:#FFFFFF;border-radius:10px;padding:7px 8px;">
+        <img src="{{ logo_src }}" width="38" height="32" alt="KT" style="display:block;border:0;">
+      </td>
+      <td style="padding-left:12px;color:#FFFFFF;font-size:19px;font-weight:700;">KT Finance</td>
+    </tr></table>
+  </td></tr>
+
+  <tr><td class="pad" style="background:#123C32;padding:8px 40px 34px;">
+    <h1 class="headline" style="margin:0;color:#FFFFFF;font-size:30px;line-height:38px;font-weight:700;">{{ headline }}</h1>
+  </td></tr>
+
+  {% block banner %}{% endblock %}
+
+  <tr><td class="pad" style="padding:32px 40px 8px;font-size:16px;line-height:26px;">
+    <p style="margin:0 0 18px;font-weight:600;">{{ greeting }}</p>
+    {% for paragraph in paragraphs %}
+    <p style="margin:0 0 18px;">{{ paragraph }}</p>
+    {% endfor %}
+  </td></tr>
+
+  {% block action %}
+  <tr><td class="pad" align="center" style="padding:6px 40px 34px;">
+    <table role="presentation" class="btn" cellpadding="0" cellspacing="0"><tr>
+      <td align="center" bgcolor="#168052" style="border-radius:9px;">
+        <a href="{{ link }}" target="_blank" style="display:inline-block;padding:15px 34px;color:#FFFFFF;font-size:16px;font-weight:700;text-decoration:none;">{{ button }}</a>
+      </td>
+    </tr></table>
+    <p style="margin:14px 0 0;font-size:12px;line-height:18px;color:#6B7A89;">Le bouton ne fonctionne pas ? Copie ce lien :<br>
+      <a href="{{ link }}" style="color:#168052;word-break:break-all;">{{ link }}</a></p>
+  </td></tr>
+  {% endblock %}
+
+  {% block features %}{% endblock %}
+
+  <tr><td class="pad" style="padding:6px 40px 30px;font-size:15px;line-height:24px;">
+    À très vite,<br><strong style="color:#123C32;">L'équipe KT Finance</strong>
+  </td></tr>
+
+  <tr><td class="pad" style="background:#EDF2EF;padding:22px 40px;font-size:12px;line-height:19px;color:#5C6B79;">
+    <strong style="color:#123C32;">KT Finance</strong> · La gestion financière pour les entrepreneurs, les professionnels et les particuliers.<br>
+    {% if support %}Besoin d'aide ? <a href="mailto:{{ support }}" style="color:#168052;">{{ support }}</a><br>{% endif %}
+    Tu reçois ce message car ton adresse figure parmi les testeurs de KT Finance.
+    {% if reply_to %}<a href="mailto:{{ reply_to }}?subject=STOP" style="color:#168052;">Ne plus recevoir ces messages</a>
+    {% else %}Pour ne plus recevoir ces messages, réponds « STOP ».{% endif %}
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
